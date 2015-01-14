@@ -41,7 +41,7 @@ Then simply run `$ makems makems_config.cfg` and you are **almost** good to go (
 
 ### simms
 **simms** requires CASA (version >= 4.22). Find **simms** [here](http://github.com/SpheMakh/simms.git).  
-To make same MS, run (see `$ simms --help` for more info):
+To make the same MS as above, run (see `$ simms --help` for more info):
 `$ simms -T -l simms_meerkat_m30 meerkat -st 4 -dt 60 -ih -2 -f0 1.4GHz -df 10MHz -nchan 1 -dir J2000,0deg,-30deg MeerKAT64_ANTENNAS`  
 Then run `$ pyxis makems_meerkat_m30_4h60s.MS ms.plot_uvcov` to see the uvcoverage.  
 
