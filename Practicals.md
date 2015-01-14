@@ -16,7 +16,7 @@
 4.2. Pyxis  
 
 ## Simulations 101
-When doing simulations, the fisrt is to create an empty measurement set (MS). The simulated data will be stored in the this MS. In this practical you will be introduced to the **MAKEMS** and **SIMMS** (CASA based) tools. Both these tools require a list of antenna positions for the observatory for which you want to simulate data. **MAKEMS** requires these positions to be in [*CASA Table*](http://casa.nrao.edu/docs/CasaRef/table-Module.html) format, while **SIMMS** also allows *ASCII* files. Lets start with **MAKEMS**
+When doing simulations, the fisrt step is to create an empty measurement set (MS). The simulated data will be stored in the this MS. In this practical you will be introduced to the **MAKEMS** and **SIMMS** (CASA based) tools. Both these tools require a list of antenna positions for the observatory for which you want to simulate data. **MAKEMS** requires these positions to be in [*CASA Table*](http://casa.nrao.edu/docs/CasaRef/table-Module.html) format, while **SIMMS** also allows *ASCII* files. Lets start with **MAKEMS**
 
 ### MAKEMS
 The observation settings for the MS are parsed to **MAKEMS** are via a configuration file such as the one bellow.  
@@ -36,25 +36,29 @@ The observation settings for the MS are parsed to **MAKEMS** are via a configura
 `WriteImagerColumns=True # include imaging columns; {MODEL,CORRECTED}_DATA`  
 `WriteAutoCorr=True # Include autocorrelations`  
 
-Then simply run `$ makems makems_config.cfg` and you are **almost** good to go (ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/practicals/MeerKAT64_ANTENNAS.zip) in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* (Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; running **MAKEMS** may also produce other files with suffixes .gds and .vds, you can delete these files. If you have **pyxis** installed on your machine you can easily plot the uvcoverage by running `$ pyxis makems_meerkat_m30_4h60s.MS ms.plot_uvcov`.
+Then simply run `$ makems makems_config.cfg` and you are **almost** good to go (ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/practicals/MeerKAT64_ANTENNAS.zip) in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* (Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; running **MAKEMS** may also produce other files with suffixes .gds and .vds, you can delete these files. If you have **pyxis** installed on your machine you can easily plot the uvcoverage by running  
+`$ pyxis makems_meerkat_m30_4h60s.MS ms.plot_uvcov`.
 
 ### SIMMS
-**SIMMS** requires CASA (version >= 4.22). Find **SIMMS* [here](hhtp://github.com/SpheMakh/simms.git).  
-To make same MS, run  
+**SIMMS** requires CASA (version >= 4.22). Find **SIMMS** [here](http://github.com/SpheMakh/simms.git).  
+To make same MS, run (see `$ simms --help` for more info):
 `$ simms -T -l simms_meerkat_m30 meerkat -st 4 -dt 60 -ih -2 -f0 1.4GHz -df 10MHz -nchan 1 -dir J2000,0deg,-30deg MeerKAT64_ANTENNAS`  
 Then run `$ pyxis makems_meerkat_m30_4h60s.MS ms.plot_uvcov` to see the uvcoverage.  
 
-See this [notebook](link_to_notebook) for an illustration of how the uv-coverage is affected by the declination.
+See this [notebook](http://nbviewer.ipython.org/github/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/sims_declination.ipynb) for an illustration of how the uv-coverage is affected by the declination.
 
 ### Create sky model  
 Now that we have an empty MS, we need a sky model from which to predict the visibilities to fill this MS. Lets make a singlesource model; copy and paste the lines below into a file (name it mysky.txt).  
->#format:name rad_d dec_d i emaj_s emin_s pa_d  
->S1 0 -30 1 0 0 0  
+>`#format:name rad_d dec_d i emaj_s emin_s pa_d`  
+>`S1 0 -30 1 0 0 0`  
+
 The model has a 1Jy point source at ra,dec=0,-30 degrees. 
 
 ## Predicting Visibilities
 We are finally ready to fill the empty MS with visibilities. We will use *MeqTrees* to achieve this.  
 Open the *MeqBrowser* (`$ meqbrowser`), start a *MeqServer* (press start) and load a simulation *TDL script* (Cattery/Siamese/turbo-sim.py). 
+![Compile time options](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_cto.png)
+![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  
 
 
 
