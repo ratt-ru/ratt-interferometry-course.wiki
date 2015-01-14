@@ -56,10 +56,20 @@ The model has a 1Jy point source at ra,dec=0,-30 degrees.
 
 ## Predicting Visibilities
 We are finally ready to fill the empty MS with visibilities. We will use *MeqTrees* to achieve this.  
-Open the *MeqBrowser* (`$ meqbrowser`), start a *MeqServer* (press start) and load a simulation *TDL script* (Cattery/Siamese/turbo-sim.py). 
+Open the *MeqBrowser* (`$ meqbrowser`), start a *MeqServer* (press start) and load a simulation *TDL script* ; `TDL -> Load TDL Script -> Cattery/Siamese/turbo-sim.py`.  
+Lets set the compile time options:
 ![Compile time options](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_cto.png)
+
+It is sometime useful to look at some bookmarks. Select `Bookmarks -> Output visibilities:inspector plot`. To run the simulation press **Run simulation button** in the *TDL Jobs and Runtime Options window. A window with the visibilities for all the baselines should appear on the right (see screenhot below).
+
+![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_vis.png)
+
+Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` in the window and set options as in the screenshot below, then press `Make a dirty image`. After a few seconds, a tigger window should pop-up with the image. 
+
 ![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  
 
+![dirty_image](![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png))
+![dirty_image](![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png))
 
 
 ## Corrupting and Calibrating Visibilities
