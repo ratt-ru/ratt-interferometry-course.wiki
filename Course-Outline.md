@@ -24,6 +24,8 @@
 
   Sphe, practicals II
 
+  Gijs, git & github
+
 * Friday:
 
   Project presentations from new students (45m)
