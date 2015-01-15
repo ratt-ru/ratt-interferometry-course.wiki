@@ -1,19 +1,19 @@
 #Practicals 
 #*UNDER CONSTRUCTION*
 
-## Content   
+## Contents   
 1. **Simulations 101**    
 1.1. Create empty MS  
 1.1.1. **makems**  
 1.1.2. **simms**  
 1.2. Create Sky Model  
 1.3. MeqTrees  
-1.4. Imaging
-2. **Corrupting and Calibrating Visibilities**  
-3. **Beam me up**  
-4. **Inteferometry Scripting**  
-4.1. The MeqTree pipeliener  
-4.2. Pyxis  
+2. Imaging
+3. **Corrupting and Calibrating Visibilities**  
+4. **Beam me up**  
+5. **Inteferometry Scripting**  
+5.1. The MeqTree pipeliener  
+5.2. Pyxis  
 
 ## Simulations 101
 When doing simulations the fisrt step is to create an empty measurement set (MS). The simulated data will be stored in the this MS.  
@@ -38,7 +38,7 @@ The observation settings for the MS are given to **makems** via a configuration 
 `WriteAutoCorr=True # Include autocorrelations`  
 
 Then simply run `$ makems makems_config.cfg` and you are **almost** good to go 
-(ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/practicals/MeerKAT64_ANTENNAS.zip) 
+(ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/MeerKAT64_ANTENNAS.zip) 
 in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* 
 (Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; 
 running **makems** may also produce other files with suffixes .gds and .vds, you can delete these files. 
@@ -70,7 +70,7 @@ Sometimes useful to look at bookmarks; Select `Bookmarks -> Output visibilities:
 To run the simulation press `Run simulation` button in the *TDL Jobs and Runtime Options* window. 
 A panel with the visibilities for all the baselines should appear on the right (see screenhot below).
 
-![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_vis.png)
+![vis_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_vis.png)
 
 Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` 
 in the window and set options as in the screenshot below, then press `Make a dirty image`. 
@@ -81,24 +81,21 @@ After a few seconds, a tigger window should pop-up with the image.
 Then to make a clean image, expand `Make a clean image` then press the `Make a clean image` button. Below are the dirty and clean images from the simulation.
 
 ![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png)
-
+## Imaging
 ## Corrupting and Calibrating Visibilities
 For simulations to be useful, they must include the propergation and instrumental effects that corrupt radio signals. 
 These corruptions mainly fall into two classes. First, we have direction independent effects (DIEs), 
 which include reciever gains and phase errors induced by the troposphere. 
 Then, we have direction dependent effects (DDEs). These effects vary across the sky; 
-the primary beam gain is an example of such an effect.  
+the primary beam gain is an example of such an effect.
 
-The general measurement equation of a generic radio interferometer can be written as:  
-` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `
-
-
+The general measurement equation of a radio interferometer can be written as:  
+` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `   
+where **G** represents all direction independent effects, **E** represents all the direction dependent effects and *X* is the sky coherency. This is the equation we will be solving when we are calibrating.
 
 ### Thermal Noise
-As you may have seen in the [fundamentals lecture](link_to_fundamentals_lecture) the noise per visibility (real and imaginary) is given by $\sigma_{\text{vis}}=\sqrt{SEFD/(2\Delta\mu\Delta t)}$, from this equation it is evident that the thermal noise can be driven arbitrarily low by observing for longer.  
-Below we show a series of images as the visibility noise is increased.  
+As you may have seen in the [fundamentals lecture](link_to_fundamentals_lecture) the noise per visibility (real and imaginary) is given by $\sigma_{\text{vis}}=\sqrt{SEFD/(2\Delta\mu\Delta t)}$, from this equation it is evident that the thermal noise can be driven arbitrarily low by observing for longer. Below we show a series of images as the visibility noise is increased. 
 ![noisy1](link1) ![noisy2](link2) ![noisey3](link3) ![noisy4](link4)
-Beyond observing for longer, or over larger bandwidths there all we can do to overcome thermal noise is build better receivers.
 
 ### Complex receiver gains
 This section demonstrates the calibration principle in a very simple way. We will simulate an observation of a central point source, 
