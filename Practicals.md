@@ -16,10 +16,11 @@
 4.2. Pyxis  
 
 ## Simulations 101
-When doing simulations, the fisrt step is to create an empty measurement set (MS). The simulated data will be stored in the this MS. In this practical you will be introduced to the **makems** and **simms** (CASA based) tools. Both these tools require a list of antenna positions for the observatory for which you want to simulate data. **makems** requires these positions to be in [*CASA Table*](http://casa.nrao.edu/docs/CasaRef/table-Module.html) format, while **simms** also allows *ASCII* files. Lets start with **makems**
+When doing simulations the fisrt step is to create an empty measurement set (MS). The simulated data will be stored in the this MS.  
+In this section we introduce the **makems** and **simms** (CASA based) tools. Both these tools require a list of antenna positions for the observatory for which you want to simulate data. **makems** requires these positions to be in [*CASA Table*](http://casa.nrao.edu/docs/CasaRef/table-Module.html) format, while **simms** also allows *ASCII* files. Lets start with **makems**
 
 ### makems
-The observation settings for the MS are parsed to **makems** are via a configuration file such as the one bellow.  
+The observation settings for the MS are given to **makems** via a configuration file such as the one bellow; find the same file [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/makems_config.cfg).  
 `AntennaTableName=MeerKAT64_ANTENNAS # list of antenna positions (CASA table)`  
 `NTimes=240 # number of integrations`  
 `StepTime=60 # integration time in seconds`  
@@ -36,7 +37,12 @@ The observation settings for the MS are parsed to **makems** are via a configura
 `WriteImagerColumns=True # include imaging columns; {MODEL,CORRECTED}_DATA`  
 `WriteAutoCorr=True # Include autocorrelations`  
 
-Then simply run `$ makems makems_config.cfg` and you are **almost** good to go (ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/practicals/MeerKAT64_ANTENNAS.zip) in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* (Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; running **makems** may also produce other files with suffixes .gds and .vds, you can delete these files. If you have **pyxis** installed on your machine you can easily plot the uvcoverage by running  
+Then simply run `$ makems makems_config.cfg` and you are **almost** good to go 
+(ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/practicals/MeerKAT64_ANTENNAS.zip) 
+in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* 
+(Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; 
+running **makems** may also produce other files with suffixes .gds and .vds, you can delete these files. 
+If you have **pyxis** installed on your machine you can easily plot the uvcoverage by running  
 `$ pyxis makems_meerkat_m30_4h60s.MS ms.plot_uvcov`.
 
 ### simms
@@ -60,11 +66,15 @@ Open the *MeqBrowser* (`$ meqbrowser`), start a *MeqServer* (press start) and lo
 Lets set the compile time options:
 ![Compile time options](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_cto.png)
 
-It is sometime useful to look at some bookmarks. Select `Bookmarks -> Output visibilities:inspector plot`. To run the simulation press `Run simulation` button in the *TDL Jobs and Runtime Options window*. A window with the visibilities for all the baselines should appear on the right (see screenhot below).
+Sometimes useful to look at bookmarks; Select `Bookmarks -> Output visibilities:inspector plot`. 
+To run the simulation press `Run simulation` button in the *TDL Jobs and Runtime Options* window. 
+A panel with the visibilities for all the baselines should appear on the right (see screenhot below).
 
 ![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_vis.png)
 
-Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` in the window and set options as in the screenshot below, then press `Make a dirty image`. After a few seconds, a tigger window should pop-up with the image. 
+Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` 
+in the window and set options as in the screenshot below, then press `Make a dirty image`. 
+After a few seconds, a tigger window should pop-up with the image. 
 
 ![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  
 
@@ -73,7 +83,26 @@ Then to make a clean image, expand `Make a clean image` then press the `Make a c
 ![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png)
 
 ## Corrupting and Calibrating Visibilities
+For simulations to be useful, they must include the propergation and instrumental effects that corrupt radio signals. 
+These corruptions mainly fall into two classes. First, we have direction independent effects (DIEs), 
+which include reciever gains and phase errors induced by the troposphere. 
+Then, we have direction dependent effects (DDEs). These effects vary across the sky; 
+the primary beam gain is an example of such an effect.  
+
+The general measurement equation of a generic radio interferometer can be written as:  
+` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `
+
+
+
 ### Thermal Noise
-### Antenna Gains (G-Jones)
-## Beam me up
+As you may have seen in the [fundamentals lecture](link_to_fundamentals_lecture) the noise per visibility (real and imaginary) is given by $\sigma_{\text{vis}}=\sqrt{SEFD/(2\Delta\mu\Delta t)}$, from this equation it is evident that the thermal noise can be driven arbitrarily low by observing for longer.  
+Below we show a series of images as the visibility noise is increased.  
+![noisy1](link1) ![noisy2](link2) ![noisey3](link3) ![noisy4](link4)
+Beyond observing for longer, or over larger bandwidths there all we can do to overcome thermal noise is build better receivers.
+
+### Complex receiver gains
+This section demonstrates the calibration principle in a very simple way. We will simulate an observation of a central point source, 
+then fake some gain variations on the observation and examine the difference. Finally we will solve for these gain drifts and remove them.
+## Direction Dependent Effects
+The complex gains discussed above depend on time frequency, however these gains are independent of the direction in the sky, i.e., G-Jones is the same for all (l,m), such an effect is called a *direction independent effect* (DIE), and an effect for which the gains vary with direction are termed *direction dependent effects* (DDE). In the context of the RIME, lets label these as E-Jones.
 ## Interferometry Scripting
