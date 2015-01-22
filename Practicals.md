@@ -74,13 +74,13 @@ A panel with the visibilities for all the baselines should appear on the right (
 
 Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` 
 in the window and set options as in the screenshot below, then press `Make a dirty image`. 
-After a few seconds, a tigger window should pop-up with the image. 
+After a few seconds, a tigger window should pop-up with the image. Then to make a clean image, expand `Make a clean image` then press the `Make a clean image` button. Below are the dirty and clean images from the simulation.
+ 
 
-![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  
+| Dirty Map | Clean Map |  
+|----|----|  
+![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  |  ![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png) |
 
-Then to make a clean image, expand `Make a clean image` then press the `Make a clean image` button. Below are the dirty and clean images from the simulation.
-
-![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png)
 ## Imaging
 ## Corrupting and Calibrating Visibilities
 For simulations to be useful, they must include the propergation and instrumental effects that corrupt radio signals. 
@@ -100,6 +100,31 @@ As you may have seen in the [fundamentals lecture](link_to_fundamentals_lecture)
 ### Complex receiver gains
 This section demonstrates the calibration principle in a very simple way. We will simulate an observation of a central point source, 
 then fake some gain variations on the observation and examine the difference. Finally we will solve for these gain drifts and remove them.
+
+In this case, the RIME reduces to:  
+` V_{pq} = \mathbf{G}_p X_{pq} \mathbf{G_q^H} `
+
+
+
+We will again use `turbo-sim.py` to simulate a point source at the phase centre, but this time we add gain errors.
+![sim_gain](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal101.png)
+The figure bellows shows the gains for each antenna. 
+![sim_vis_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_jones.png)
+
+Now lets see how good our G-Jones calibration was. 
+|No G-Err | With G-Err | After G-Cal | 
+|--------|------------|-----------| 
+| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/sim_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal_vis.png) |  
+That is pretty good!
+
+
 ## Direction Dependent Effects
-The complex gains discussed above depend on time frequency, however these gains are independent of the direction in the sky, i.e., G-Jones is the same for all (l,m), such an effect is called a *direction independent effect* (DIE), and an effect for which the gains vary with direction are termed *direction dependent effects* (DDE). In the context of the RIME, lets label these as E-Jones.
+The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
+so lets use something a bit more interesting. Find a subset of the NVSS catalog 
+[nvss_sky]([sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
+
+This is a 1 square degree field containing 102 sources. 
+
 ## Interferometry Scripting
+### MeqTrees pipeliner and LWIMAGER
+### Pyxis
