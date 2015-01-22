@@ -114,8 +114,8 @@ The figure bellows shows the gains for each antenna.
 ![sim_vis_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_jones.png)
 
 Now lets see how good our G-Jones calibration was. 
-|No G-Err | With G-Err | After G-Cal | 
-|--------|------------|-----------| 
+|No G-Err | With G-Err | After G-Cal |  
+|--------|------------|-----------|  
 | ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/sim_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal_vis.png) |  
 That is pretty good!
 
