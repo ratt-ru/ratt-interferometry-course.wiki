@@ -74,12 +74,14 @@ A panel with the visibilities for all the baselines should appear on the right (
 
 Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` 
 in the window and set options as in the screenshot below, then press `Make a dirty image`. 
+![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)
+
 After a few seconds, a tigger window should pop-up with the image. Then to make a clean image, expand `Make a clean image` then press the `Make a clean image` button. Below are the dirty and clean images from the simulation.
  
 
 | Dirty Map | Clean Map |  
-|----|----|  
-![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)  |  ![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png) |
+|----|----|    
+![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) | ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png) |
 
 ## Imaging
 ## Corrupting and Calibrating Visibilities
