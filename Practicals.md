@@ -12,8 +12,7 @@
 3. **Corrupting and Calibrating Visibilities**  
 4. **Beam me up**  
 5. **Inteferometry Scripting**  
-5.1. The MeqTree pipeliener  
-5.2. Pyxis  
+5.1. Pyxis  
 
 ## Simulations 101
 When doing simulations the fisrt step is to create an empty measurement set (MS). The simulated data will be stored in the this MS.  
@@ -123,11 +122,40 @@ That is pretty good!
 
 ## Direction Dependent Effects
 The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
-so lets use something a bit more interesting. Find a subset of the NVSS catalog 
+so lets use something a bit more interesting. Find a sky model from the NVSS catalog 
 [nvss_sky]([sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
 
-This is a 1 square degree field containing 102 sources. 
+This is a 2 square degree field containing 102 sources. Lets start by tagging sources we will be using for the calibration (tagging sources in Tigger model is covered [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/ipython-notebooks/tigger-cheatsheet.ipynb)). Tag all sources with brightness greater than 20mJy *G* --these sources will be used for gain calibration.  Then add *dE* tag to sources with brightness greater than 0.5Jy -- these will be corrected for DDEs.  
+
+This is the plan for this section:  
+1. Create an empty MS
+2. Simulate the sky model into MS (into DATA column)
+2.1. Add noise
+2.2. Add Gain errors
+2.3. Add pointing errors (analytic WSRT cos3 beam)
+3. Image (DATA) 
+4. Do a DIE calibration and Image
+5. Do a DDE calibration, while also applying DIE solutions and Image
+6. Image
+
+| Sim TDL P1  | Sim TDL P2 |  
+|-----|-----|  
+|![simp1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_sim2.png)|  
+
+
+| Cal-G TDL Options | Cal-dE TDL Options |             
+|-----|-----|
+|![cal_G](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_cal1.png) | ![cal_dE](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_cal2.png)|
+
+
+|Simulated visibilities | After G-Cal | After dE-Cal |  
+|----|----|-----|  
+| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/sim_vis.png) |
+| ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/gcal_vis.png) |
+| ![dEcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_vis.png) |  
+
 
 ## Interferometry Scripting
-### MeqTrees pipeliner and LWIMAGER
-### Pyxis
+In this section we will write a pipeline that perfoms the steps described in the previous section. This section also serves as an introduction to Pyxis. 
+### [Pyxis](link_to_pyxis_tut_notebook)
+### Siyabonga
