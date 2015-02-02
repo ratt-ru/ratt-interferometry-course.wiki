@@ -150,12 +150,10 @@ This is the plan for this section:
 
 |Simulated visibilities | After G-Cal | After dE-Cal |  
 |----|----|-----|  
-| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/sim_vis.png) |
-| ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/gcal_vis.png) |
-| ![dEcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_vis.png) |  
+| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/sim_vis.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/gcal_vis.png) | ![dEcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_vis.png) |  
 
 
-## Interferometry Scripting
-In this section we will write a pipeline that perfoms the steps described in the previous section. This section also serves as an introduction to Pyxis. 
-### [Pyxis](link_to_pyxis_tut_notebook)
+## Interferometry Scripting (Pyxis)
+In this section we will write a pipeline that performs the steps described in the previous section. This section also serves as an introduction to Pyxis. Find the pipeline [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7)
+
 ### Siyabonga
