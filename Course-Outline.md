@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|
 ||09:00  - 09:45 | 10:00 - 10:45 | 11:00 - 11:45 | 12:00 - 12:45 | 13:00 - 14:00 | 14:00 - 14:45 | 15:00 - 15:45|
 |Monday|Introduction|Numpy/scipy practicals (Ridhima)|Numpy/scipy practicals (Ridhima)|Fundamentals I (Trienko)||Radio Science I (Roger/Kshitij)|Practicals (Trienko)|
-|Tuesday|Fundamentals II (Trienko)|Radio Science II (Roger/Kshitij)|Instrumentation (Griffin)||||
+|Tuesday|Fundamentals II (Trienko)|+pracs|+pracs||Radio Science II (Roger/Kshitij)|Instrumentation (Griffin)|
 |Wednesday|Imaging (Griffin)|Imaging (Griffin)|Calibration (Modhurita)|Calibration (Modhurita)||||
 |Thursday|Calibration & Imaging (Griffin & Modhurita)|Calibration & Imaging (Griffin & Modhurita)|Practicals (Sphe)|Github (Gijs)||||
 |Friday|Project presentations|Discussion and feedback||||||
