@@ -39,5 +39,5 @@
 |Tuesday|Fundamentals II (Trienko)|+pracs|+pracs|+pracs|lunch|Radio Science II (Roger/Kshitij)|RIME Intro (Modhurita) | coffee | Instrumentation (Griffin) |
 |Wednesday|Imaging (Griffin)|+pracs|+pracs|+pracs|lunch|Calibration (Modhurita)|+pracs|coffee|+pracs
 |Thursday|Pracs (Sphe)|Pracs (Sphe)|Pyxis pracs (Oleg, Sphe)|Pyxis pracs (Oleg, Sphe)|lunch|git & github (Gijs)|pracs (Gijs)|coffee|Docker etc. (Gijs)|
-|Friday|Project presentations|Discussion and feedback||||||
+|Friday|Radio Science III|Project presentations|Discussion and feedback||lunch||||
 
