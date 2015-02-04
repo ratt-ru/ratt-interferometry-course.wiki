@@ -38,6 +38,6 @@
 |Monday|Introduction|Numpy/scipy practicals (Ridhima)|Numpy/scipy practicals (Ridhima)|Fundamentals I(Trienko)|lunch|Radio Science I (Roger/Kshitij)|Practicals (Trienko)|coffee||
 |Tuesday|Fundamentals II (Trienko)|+pracs|+pracs|+pracs|lunch|Radio Science II (Roger/Kshitij)|RIME Intro (Modhurita) | coffee | Instrumentation (Griffin) |
 |Wednesday|Imaging (Griffin)|+pracs|+pracs|+pracs|lunch|Calibration (Modhurita)|+pracs|coffee|+pracs
-|Thursday|C&I spillover|C&I spillover|Pracs (Sphe)|Pracs (Sphe)|lunch|git & github (Gijs)|Docker etc.|coffee|Radio science III|
+|Thursday|Pracs (Sphe)|Pracs (Sphe)|Pyxis pracs (Oleg, Sphe)|Pyxis pracs (Oleg, Sphe)|lunch|git & github (Gijs)|pracs (Gijs)|coffee|Docker etc. (Gijs)|
 |Friday|Project presentations|Discussion and feedback||||||
 
