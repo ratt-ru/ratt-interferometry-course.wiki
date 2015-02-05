@@ -34,7 +34,7 @@
 
 | Day/Session | Session 1 | Session 2 | Session 3 | Session 4 | Lunch | Session 5 | Session 6 | Coffee | Session 7 |
 |---|---|---|---|---|---|---|---|---|---|
-||09:00  - 09:45 | 10:00 - 10:45 | 11:00 - 11:45 | 12:00 - 12:45 | 13:00 - 14:00 | 14:00 - 14:45 | 15:00 - 15:45|15:45-16:00|16:00-16:45|
+||09:00  - 09:45 | 09:45 - 10:30 | 11:00 - 11:45 | 12:00 - 12:45 | 12:45 - 14:00 | 14:00 - 14:45 | 15:00 - 15:45|15:45-16:15|16:15-17:00|
 |Monday|Introduction|Numpy/scipy practicals (Ridhima)|Numpy/scipy practicals (Ridhima)|Fundamentals I(Trienko)|lunch|Radio Science I (Roger/Kshitij)|Practicals (Trienko)|coffee||
 |Tuesday|Fundamentals II (Trienko)|+pracs|+pracs|+pracs|lunch|Radio Science II (Roger/Kshitij)|RIME Intro (Modhurita) | coffee | Instrumentation (Griffin) |
 |Wednesday|Imaging (Griffin)|+pracs|+pracs|+pracs|lunch|Calibration (Modhurita)|+pracs|coffee|+pracs
