@@ -152,7 +152,7 @@ This is the plan for this section:
 | ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_gnb.png) | ![dEcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_dEnb.png) |
 
 
-## Interferometry Scripting
-In this section we will write a pipeline that perfoms the steps described in the previous section. This section also serves as an introduction to Pyxis. 
-### [Pyxis](link_to_pyxis_tut_notebook)
+## Interferometry Scripting (Pyxis)
+In this section we will write a pipeline that performs the steps described in the previous section. This section also serves as an introduction to Pyxis. Find the pipeline [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7)
+
 ### Siyabonga
