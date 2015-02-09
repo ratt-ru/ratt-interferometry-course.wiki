@@ -19,7 +19,7 @@ When doing simulations the fisrt step is to create an empty measurement set (MS)
 In this section we introduce the **makems** and **simms** (CASA based) tools. Both these tools require a list of antenna positions for the observatory for which you want to simulate data. **makems** requires these positions to be in [*CASA Table*](http://casa.nrao.edu/docs/CasaRef/table-Module.html) format, while **simms** also allows *ASCII* files. Lets start with **makems**
 
 ### makems
-The observation settings for the MS are given to **makems** via a configuration file such as the one bellow; find the same file [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/makems_config.cfg).  
+The observation settings for the MS are given to **makems** via a configuration file such as the one bellow; find the same file [here](practicals/prac01/makems_config.cfg).  
 `AntennaTableName=MeerKAT64_ANTENNAS # list of antenna positions (CASA table)`  
 `NTimes=240 # number of integrations`  
 `StepTime=60 # integration time in seconds`  
@@ -37,7 +37,7 @@ The observation settings for the MS are given to **makems** via a configuration 
 `WriteAutoCorr=True # Include autocorrelations`  
 
 Then simply run `$ makems makems_config.cfg` and you are **almost** good to go 
-(ensure that you have the file [MeerKAT64_ANTENNAS](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/MeerKAT64_ANTENNAS.zip) 
+(ensure that you have the file [MeerKAT64_ANTENNAS](practicals/MeerKAT64_ANTENNAS.zip) 
 in your working directory). If the run was successful, you should see a file *makems_meerkat_m30_4h60s.MS_p0* 
 (Oleg Smirnov knows the reason for the p0 suffix), now rename this file *makems_meerkat_m30_4h60s.MS*; 
 running **makems** may also produce other files with suffixes .gds and .vds, you can delete these files. 
@@ -63,24 +63,24 @@ The model has a 1Jy point source at ra,dec=0,-30 degrees.
 We are finally ready to fill the empty MS with visibilities. We will use **MeqTrees** to achieve this.  
 Open the *MeqBrowser* (`$ meqbrowser`), start a *MeqServer* (press start) and load a simulation *TDL script* ; `TDL -> Load TDL Script -> Cattery/Siamese/turbo-sim.py`.  
 Lets set the compile time options:
-![Compile time options](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_cto.png)
+![Compile time options](practicals/prac01/images/sim101_cto.png)
 
 Sometimes useful to look at bookmarks; Select `Bookmarks -> Output visibilities:inspector plot`. 
 To run the simulation press `Run simulation` button in the *TDL Jobs and Runtime Options* window. 
 A panel with the visibilities for all the baselines should appear on the right (see screenhot below).
 
-![vis_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_vis.png)
+![vis_insp](practicals/prac01/images/sim101_vis.png)
 
 Lets go back to the previous window. Select `TDL Exec`, expand `Imaging options` 
 in the window and set options as in the screenshot below, then press `Make a dirty image`. 
-![Imaging](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_image.png)
+![Imaging](practicals/prac01/images/sim101_image.png)
 
 After a few seconds, a tigger window should pop-up with the image. Then to make a clean image, expand `Make a clean image` then press the `Make a clean image` button. Below are the dirty and clean images from the simulation.
  
 
 | Dirty Map | Clean Map |  
 |----|----|    
-![dirty_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_dirty.png) | ![clean_image](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac01/images/sim101_clean.png) |
+![dirty_image](practicals/prac01/images/sim101_dirty.png) | ![clean_image](practicals/prac01/images/sim101_clean.png) |
 
 ## Imaging
 ## Corrupting and Calibrating Visibilities
@@ -107,21 +107,21 @@ In this case, the RIME reduces to:
 
 
 We will again use `turbo-sim.py` to simulate a point source at the phase centre, but this time we add gain errors.
-![sim_gain](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal101.png)
+![sim_gain](practicals/prac02/images/cal101.png)
 The figure bellows shows the gains for each antenna. 
-![sim_vis_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_jones.png)
+![sim_vis_insp](practicals/prac02/images/g_jones.png)
 
 Now lets see how good our G-Jones calibration was.  
 
 |No G-Err | With G-Err | After G-Cal |  
 |--------|------------|-----------|  
- ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/sim_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/g_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal_vis.png) |  
+ ![sim_vis](practicals/prac02/images/sim_vis.png) | ![sim_gain_insp](practicals/prac02/images/g_vis.png) | ![sim_gain_insp](practicals/prac02/images/cal_vis.png) |  
 That is pretty good!
 
 
 ## Direction Dependent Effects
 The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
-so lets use something a bit more interesting. Find the sky model [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
+so lets use something a bit more interesting. Find the sky model [here](practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
 
 This is a 2 square degree field containing 102 sources.
 
@@ -135,15 +135,15 @@ This is the plan for this section:
 
 | Sim TDL P1  | Sim TDL P2 |  
 |-----|-----|  
-|![simp1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim2.png)|  
+|![simp1](practicals/prac03/images/dde_sim1.png) | ![simp2](practicals/prac03/images/dde_sim2.png)|  
 
 | Cal TDL P1 | Cal TDL P2 | Cal TDL (dE)|
 |-----|-----|----|
-|![cal_gcal_wb1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb1.png) | ![dde_gcal_wb2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb2.png)| ![dde_dE](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_cal_dE.png) |
+|![cal_gcal_wb1](practicals/prac03/images/dde_gcal_wb1.png) | ![dde_gcal_wb2](practicals/prac03/images/dde_gcal_wb2.png)| ![dde_dE](practicals/prac03/images/dde_cal_dE.png) |
 
 |Simulated visibilities |**G** With beam | **G** without beam |**G+dE** without beam|  
 |----|----|-----|---|
-| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gnb.png) | ![dEcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_dEnb.png) |
+| ![sim_vis](practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](practicals/prac03/images/dde_out_gnb.png) | ![dEcal_nb](practicals/prac03/images/dde_out_dEnb.png) |
 
 
 ## Interferometry Scripting (Pyxis)
