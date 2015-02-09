@@ -123,18 +123,15 @@ That is pretty good!
 The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
 so lets use something a bit more interesting. Find the sky model [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
 
-This is a 2 square degree field containing 102 sources. Lets start by tagging sources we will be using for the calibration (tagging sources in Tigger model is covered [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/ipython-notebooks/tigger-cheatsheet.ipynb)). Tag all sources with brightness greater than 20mJy *G* --these sources will be used for gain calibration.  Then add *dE* tag to sources with brightness greater than 0.5Jy -- these will be corrected for DDEs.  
+This is a 2 square degree field containing 102 sources.
 
 This is the plan for this section:  
-1. Create an empty MS
-2. Simulate the sky model into MS (into DATA column)
-2.1. Add noise
-2.2. Add Gain errors
-2.3. Add pointing errors (analytic WSRT cos3 beam)
-3. Image (DATA) 
-4. Do a DIE calibration and Image
-5. Do a DDE calibration, while also applying DIE solutions and Image
-6. Image
+1. Create an empty MS  
+2. Simulate the sky model into MS (into DATA column)  
+2.1. Add noise  
+2.2. Add pointing errors (analytic WSRT cos3 beam)  
+3. Do a **G** calibration  
+4. Do a **G+dE** Calibration (dEs will only be applied to surces with I>0.05)
 
 | Sim TDL P1  | Sim TDL P2 |  
 |-----|-----|  
