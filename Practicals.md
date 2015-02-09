@@ -122,8 +122,7 @@ That is pretty good!
 
 ## Direction Dependent Effects
 The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
-so lets use something a bit more interesting. Find a sky model from the NVSS catalog 
-[nvss_sky]([sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
+so lets use something a bit more interesting. Find the sky model [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
 
 This is a 2 square degree field containing 102 sources. Lets start by tagging sources we will be using for the calibration (tagging sources in Tigger model is covered [here](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/ipython-notebooks/tigger-cheatsheet.ipynb)). Tag all sources with brightness greater than 20mJy *G* --these sources will be used for gain calibration.  Then add *dE* tag to sources with brightness greater than 0.5Jy -- these will be corrected for DDEs.  
 
@@ -140,19 +139,17 @@ This is the plan for this section:
 
 | Sim TDL P1  | Sim TDL P2 |  
 |-----|-----|  
-|![simp1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_sim2.png)|  
+|![simp1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim2.png)|  
 
 
-| Cal-G TDL Options | Cal-dE TDL Options |             
-|-----|-----|
-|![cal_G](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_cal1.png) | ![cal_dE](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_cal2.png)|
+| After **G** Cal with beam P1 | After **G** Cal with beam P2 | After **G+dE** Cal without beam |               
+|-----|-----|----|
+|![cal_gcal_wb1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb1.png) | ![dde_gcal_wb2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb2.png)| ![dde_dE](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_cal_dE.png) |
 
 
-|Simulated visibilities | After G-Cal | After dE-Cal |  
-|----|----|-----|  
-| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/sim_vis.png) |
-| ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/gcal_vis.png) |
-| ![dEcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_vis.png) |  
+|Simulated visibilities | After **G** Cal. With beam | After **G** Cal without beam | After **G+dE** Cal without beam|  
+|----|----|-----|---|
+| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_gnb.png) | ![dEcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_dEnb.png) |
 
 
 ## Interferometry Scripting
