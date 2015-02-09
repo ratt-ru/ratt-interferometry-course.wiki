@@ -1,4 +1,4 @@
 # Practicals
-## [Simulations 101](Simulations.md)
-## [Calibration 101](Calibration.md)
-## [Interferometry Scripting](Pyxis.md)
+## [Simulations 101](Simulations)
+## [Calibration 101](Calibration)
+## [Interferometry Scripting](Pyxis)
