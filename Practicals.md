@@ -106,7 +106,6 @@ In this case, the RIME reduces to:
 ` V_{pq} = \mathbf{G}_p X_{pq} \mathbf{G_q^H} `
 
 
-
 We will again use `turbo-sim.py` to simulate a point source at the phase centre, but this time we add gain errors.
 ![sim_gain](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac02/images/cal101.png)
 The figure bellows shows the gains for each antenna. 
@@ -141,18 +140,16 @@ This is the plan for this section:
 |-----|-----|  
 |![simp1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_sim2.png)|  
 
-
-| After **G** Cal with beam P1 | After **G** Cal with beam P2 | After **G+dE** Cal without beam |               
+| Cal TDL P1 | Cal TDL P2 | Cal TDL (dE)|
 |-----|-----|----|
 |![cal_gcal_wb1](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb1.png) | ![dde_gcal_wb2](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_gcal_wb2.png)| ![dde_dE](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_cal_dE.png) |
 
-
-|Simulated visibilities | After **G** Cal. With beam | After **G** Cal without beam | After **G+dE** Cal without beam|  
+|Simulated visibilities |**G** With beam | **G** without beam |**G+dE** without beam|  
 |----|----|-----|---|
-| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_gnb.png) | ![dEcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/dde_out_dEnb.png) |
+| ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_in_gwb.png) | ![gcal_vis](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gwb.png) | ![gcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_gnb.png) | ![dEcal_nb](https://github.com/ratt-ru/ratt-interferometry-course/blob/master/practicals/prac03/images/dde_out_dEnb.png) |
 
 
 ## Interferometry Scripting (Pyxis)
 In this section we will write a pipeline that performs the steps described in the previous section. This section also serves as an introduction to Pyxis. Find the pipeline [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7)
 
-### Siyabonga
+### Sekuphelile.
