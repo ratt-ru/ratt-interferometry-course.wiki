@@ -2,6 +2,5 @@
 2. [[Course Outline]]  
 3. [[Practicals]]    
 3.1. [[Simulations]]  
-3.2. [[Imaging]]  
-3.3. [[Calibration]]  
-3.4. [[Pyxis]]
+3.2. [[Calibration]]  
+3.3. [[Pyxis]]
