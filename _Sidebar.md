@@ -1,1 +1,5 @@
 [[Practicals]]
+[[practicals/Simulations]]
+[[practicals/Imaging]]
+[[practicals/Calibration]]
+[[practicals/Pyxis]]
