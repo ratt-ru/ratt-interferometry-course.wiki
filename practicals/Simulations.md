@@ -4,21 +4,24 @@ In this section we introduce the **makems** and **simms** (CASA based) tools. Bo
 
 ### makems
 The observation settings for the MS are given to **makems** via a configuration file such as the one bellow; find the same file [here](practicals/prac01/makems_config.cfg).  
-`AntennaTableName=MeerKAT64_ANTENNAS # list of antenna positions (CASA table)`  
-`NTimes=240 # number of integrations`  
-`StepTime=60 # integration time in seconds`  
-`StartFreq=1.4e9`   
-`StepFreq=10e6`  
-`NFrequencies=1`  
-`NBands=1`  
-`Declination=-30.0.0`  
-`RightAscension=0:0:0`  
-`StartTime=2011/11/16/15:00 # Must be carefully chosen in order to get a sensible uv-coverage`  
-`MSName=makems_meerkat_m30_4h60s.MS`  
-`MSDesPath=. # Where to save MS`  
-`NParts=1`  
-`WriteImagerColumns=True # include imaging columns; {MODEL,CORRECTED}_DATA`  
-`WriteAutoCorr=True # Include autocorrelations`  
+
+```
+AntennaTableName=MeerKAT64_ANTENNAS # list of antenna positions (CASA table)
+NTimes=240 # number of integrations
+StepTime=60 # integration time in seconds
+StartFreq=1.4e9
+StepFreq=10e6 
+NFrequencies=1
+NBands=1
+Declination=-30.0.0
+RightAscension=0:0:0
+StartTime=2011/11/16/15:00 # Must be carefully chosen in order to get a sensible uv-coverage
+MSName=makems_meerkat_m30_4h60s.MS
+MSDesPath=. # Where to save MS
+NParts=1
+WriteImagerColumns=True # include imaging columns; {MODEL,CORRECTED}_DATA
+WriteAutoCorr=True # Include autocorrelations
+```
 
 Then simply run `$ makems makems_config.cfg` and you are **almost** good to go 
 (ensure that you have the file [MeerKAT64_ANTENNAS](practicals/MeerKAT64_ANTENNAS.zip) 
@@ -38,8 +41,10 @@ See this [notebook](http://nbviewer.ipython.org/github/ratt-ru/ratt-interferomet
 
 ### Create sky model  
 Now that we have an empty MS, we need a sky model from which to predict the visibilities to fill this MS. Lets make a singlesource model; copy and paste the lines below into a file (name it mysky.txt).  
->`#format:name rad_d dec_d i emaj_s emin_s pa_d`  
->`S1 0 -30 1 0 0 0`  
+```
+#format:name rad_d dec_d i emaj_s emin_s pa_d
+S1 0 -30 1 0 0 0
+```
 
 The model has a 1Jy point source at ra,dec=0,-30 degrees. 
 
