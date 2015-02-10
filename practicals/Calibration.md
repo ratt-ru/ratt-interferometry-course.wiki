@@ -17,7 +17,7 @@ then fake some gain variations on the observation and examine the difference. Fi
 
 In this case, the RIME reduces to:  
 
-V<sub>pq</sub> = **G**<sub>p</sub> X<sub>spq</sub> **G**<sub>q</sub><sup>H</sup>  
+V<sub>pq</sub> = **G**<sub>p</sub> X<sub>pq</sub> **G**<sub>q</sub><sup>H</sup>  
 
 We will again use `turbo-sim.py` to simulate a point source at the phase centre, but this time we add gain errors.
 ![sim_gain](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac02/images/cal101.png)
