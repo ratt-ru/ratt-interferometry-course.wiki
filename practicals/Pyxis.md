@@ -93,11 +93,11 @@ which we will use to update parameters in the tdl profile.
     options.update(kw) # extra keyword args get preference
 ```
 We are finaly ready to run the MeqTrees pipeliner!
+```
+    mqt.run(TURBO_SIM,job='_tdl_job_1_simulate_MS',config=tdlconf,section=tdlsec,options=options,args=args)
+```
+One more thing. To add the globals *MS, LSM, COLUMN, TDLCONF, TDLSEC* to the documentation of this function, use the function `document_globals` (from ModSupport). 
+The documentation given via `define` will be displayed. Note: *LSM* and *MS* are already by the function. 
 
-`   mqt.run(TURBO_SIM,job='_tdl_job_1_simulate_MS',config=tdlconf,section=tdlsec,options=options,args=args)`
-
-One more thing. To add the globals **MS,LSM,COLUMN,TDLCONF,TDLSEC** to the documentation of this function, use the function `document_globals` (from ModSupport). 
-The documentation given via `define` will be displayed. NOTE: **LSM and MS** are already by the function. 
-
-`document_globals(simsky,"MS LSM COLUMN SIMSEC TDLCONF TURBO_SIM") `
+`document_globals(simsky,"MS LSM COLUMN SIMSEC TDLCONF TURBO_SIM")`
     
