@@ -3,7 +3,7 @@ For simulations to be useful, they must include the propagation and instrumental
 These corruptions mainly fall into two classes. First, we have direction independent effects (DIEs), 
 which include receiver gains and phase errors induced by the troposphere. 
 Then, we have direction dependent effects (DDEs). These effects vary across the sky; 
-the primary beam gain is an example of such an effect. Calibration is covered in this [lecture](lectures/calibration/Calibration.pdf)
+the primary beam gain is an example of such an effect. Calibration is covered in this [lecture](https://github.com/ratt-ru/ratt-interferometry-course/tree/master/lectures/calibration)
 
 The general measurement equation of a radio interferometer can be written as:  
 ` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `   
