@@ -12,7 +12,7 @@ import ms # ms module
 import imager # LWIMAGER wrap
 import mqt # meqtree-pipeliner wrap
 import stefcal # self calibration module 
-from Pyxis.ModSupport import * # I'll make a note whenever I use something from here
+from Pyxis.ModSupport import * # I will make a note whenever I use something from here
 ```
 
 Lets set up how we want our output to be structured
@@ -28,6 +28,7 @@ MS = 'kat7_8h30s.MS'
 ```
 I want to add documentation for the globals I'll define bellow, so I use the `define` funtion from `Pyxis.ModSupport`  
 ```
+
 define("MS_REDO",True,"Remake MS if it already exists")
 define("OBSERVATORY","kat-7","Observatory")
 define("ANTENNAS","KAT7_ANTENNAS","Antenna table") 
@@ -51,5 +52,52 @@ imager.niter = 1000
 imager.weight = 'uniform' 
 ```
 
-Now, we are ready to define functions that will simulate, calibrate and image data. I'll only discuss the function that simulates visibilities into a measurement set, given a sky model. The rest of the pipeline can be found [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7).
+Now, we are ready to define functions that will simulate, calibrate and image data. I will only discuss the function that simulates visibilities into a measurement set, given a sky model. The rest of the pipeline can be found [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7).
 
+Lets define a function that will simulate visibilities into an MS given an sky model, and a TDL script. 
+```
+def simsky(msname="$MS",lsmname="LSM",column="$COLUMN",
+           tdlconf="$TDLCONF",tdlesec="SIMSEC",
+           noise=0,args=[],**kw):
+    """ 
+    Simulates visibilities into a MS.
+    msname : MS name
+    lsmname : LSM name
+    column : Column to simulate visibilities into
+    tdlconf : Meqtrees TDL configuration profiles file (required to run MeqTrees pipeliner) 
+    tdlsec : Section to execute in tdlconf
+    noise : Visibility noise to add to simulation.
+    args, kw : extra arguments to pass to the MeqTrees pipeliner
+    """
+```
+
+The interpolate_locals() function is also part of ModSupport. It interpolates the variable names (from the local context) given by its argument(s), and returns new values in the order given
+
+```
+    msname,lsmname,column,tdlsec,tdlconf = interpolate_locals('msname lsmname column tdlsec tdlconf')
+# Now update LSM and MS   
+    v.MS = msname
+    v.LSM = LSM
+# Overwrite/set MS and LSM names in the TDL profile
+    args = ["${ms.MS_TDL} ${lsm.LSM_TDL}"] + list(args)
+```
+
+Next, we want to update the output column and noise paremeters in the tdl profile. To do this lets create an *options* dictionary, 
+which we will use to update parameters in the tdl profile.
+
+```
+    options = {}
+    options['ms_sel.output_column'] = column
+    if noise:
+        options['noise_stddev'] = noise
+    options.update(kw) # extra keyword args get preference
+```
+We are finaly ready to run the MeqTrees pipeliner!
+
+`   mqt.run(TURBO_SIM,job='_tdl_job_1_simulate_MS',config=tdlconf,section=tdlsec,options=options,args=args)`
+
+One more thing. To add the globals **MS,LSM,COLUMN,TDLCONF,TDLSEC** to the documentation of this function, use the function `document_globals` (from ModSupport). 
+The documentation given via `define` will be displayed. NOTE: **LSM and MS** are already by the function. 
+
+`document_globals(simsky,"MS LSM COLUMN SIMSEC TDLCONF TURBO_SIM") `
+    
