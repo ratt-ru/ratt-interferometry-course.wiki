@@ -1,9 +1,9 @@
 ## Corrupting and Calibrating Visibilities
-For simulations to be useful, they must include the propergation and instrumental effects that corrupt radio signals. 
+For simulations to be useful, they must include the propagation and instrumental effects that corrupt radio signals. 
 These corruptions mainly fall into two classes. First, we have direction independent effects (DIEs), 
-which include reciever gains and phase errors induced by the troposphere. 
+which include receiver gains and phase errors induced by the troposphere. 
 Then, we have direction dependent effects (DDEs). These effects vary across the sky; 
-the primary beam gain is an example of such an effect.
+the primary beam gain is an example of such an effect. Calibration is covered in this [lecture](lectures/calibration/Calibration.pdf)
 
 The general measurement equation of a radio interferometer can be written as:  
 ` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `   
@@ -24,14 +24,14 @@ The figure bellows shows the gains for each antenna.
 
 Now lets see how good our G-Jones calibration was.  
 
-|No G-Err | With G-Err | After G-Cal |  
+|No **G** Err | With **G** Err |After **G** Cal |  
 |--------|------------|-----------|  
  ![sim_vis](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac02/images/sim_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac02/images/g_vis.png) | ![sim_gain_insp](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac02/images/cal_vis.png) |  
 That is pretty good!
 
 
 ## Direction Dependent Effects
-The single component model we have been using thus far is not edeqaute to illustrate DDE effects, 
+The single component model we have been using thus far is not adequate to illustrate DDE effects, 
 so lets use something a bit more interesting. Find the sky model [here](practicals/prac02/images/bright2deg.lsm.html.lsm.html))  
 
 This is a 2 square degree field containing 102 sources.
@@ -42,7 +42,7 @@ This is the plan for this section:
 2.1. Add noise  
 2.2. Add pointing errors (analytic WSRT cos3 beam)  
 3. Do a **G** calibration  
-4. Do a **G+dE** Calibration (dEs will only be applied to surces with I>0.05)
+4. Do a **G+dE** Calibration (dEs will only be applied to sources with I>0.05)
 
 | Sim TDL P1  | Sim TDL P2 |  
 |-----|-----|  
