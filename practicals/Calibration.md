@@ -38,21 +38,30 @@ so lets use something a bit more interesting. Find the sky model [here](practica
 
 This is a 2 square degree field containing 102 sources.
 
-This is the plan for this section:  
+This is the plan for this section:
+
 1. Create an empty MS  
 2. Simulate the sky model into MS (into DATA column)  
 2.1. Add noise  
 2.2. Add pointing errors (analytic WSRT cos3 beam)  
-3. Do a **G** calibration  
-4. Do a **G+dE** Calibration (dEs will only be applied to sources with I>0.05)
+3. Calibrate  
+3.1. Do a **G** calibration  with the primary beam.  
+3.2. Do a **G** calibration  without the primary beam.  
+3.3. Do a **G+dE** Calibration without the primary beam (dEs will only be applied to sources with I>0.05)  
+
+Screenshots of the simulation TDL options are below.
 
 | Sim TDL P1  | Sim TDL P2 |  
 |-----|-----|  
 |![simp1](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac03/images/dde_sim1.png) | ![simp2](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac03/images/dde_sim2.png)|  
 
+Screenshots of the calibration TDL options are below.
+
 | Cal TDL P1 | Cal TDL P2 | Cal TDL (dE)|
 |-----|-----|----|
 |![cal_gcal_wb1](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac03/images/dde_gcal_wb1.png) | ![dde_gcal_wb2](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac03/images/dde_gcal_wb2.png)| ![dde_dE](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac03/images/dde_cal_dE.png) |
+
+Lets look at the visibilities. The last two results are with E-Jones turned off.
 
 |Simulated visibilities |**G** With beam | **G** without beam |**G+dE** without beam|  
 |----|----|-----|---|
