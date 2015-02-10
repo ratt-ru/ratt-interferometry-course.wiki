@@ -6,16 +6,18 @@ Then, we have direction dependent effects (DDEs). These effects vary across the 
 the primary beam gain is an example of such an effect. Calibration is covered in this [lecture](https://github.com/ratt-ru/ratt-interferometry-course/tree/master/lectures/calibration)
 
 The general measurement equation of a radio interferometer can be written as:  
-` V_{pq} = \mathbf{G}_p(\sum _s \mathbf{E}_{sp} X_{spq} \mathbf{E}_{sq}^H)\mathbf{G_q^H} `   
-where **G** represents all direction independent effects, **E** represents all the direction dependent effects and *X* is the sky coherency. This is the equation we will be solving when we are calibrating.
 
+ V<sub>pq</sub> = **G**<sub>p</sub> (Σ<sub>s</sub> **E**<sub>sp</sub> X<sub>spq</sub> **E**<sub>sq</sub><sup>H</sup>) **G**<sub>q</sub><sup>H</sup>   
+
+where **G** represents all direction independent effects, **E** represents all the direction dependent effects and *X* is the sky coherency. This is the equation we will be solving when we are calibrating.
+Σ
 ### Complex receiver gains
 This section demonstrates the calibration principle in a very simple way. We will simulate an observation of a central point source, 
 then fake some gain variations on the observation and examine the difference. Finally we will solve for these gain drifts and remove them.
 
 In this case, the RIME reduces to:  
-` V_{pq} = \mathbf{G}_p X_{pq} \mathbf{G_q^H} `
 
+V<sub>pq</sub> = **G**<sub>p</sub> X<sub>spq</sub> **G**<sub>q</sub><sup>H</sup>  
 
 We will again use `turbo-sim.py` to simulate a point source at the phase centre, but this time we add gain errors.
 ![sim_gain](https://github.com/ratt-ru/ratt-interferometry-course/raw/master/practicals/prac02/images/cal101.png)
