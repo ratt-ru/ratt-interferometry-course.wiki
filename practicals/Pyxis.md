@@ -9,7 +9,7 @@ First thing to do is import Pyxis and the modules we will need for our pipeline
 import Pyxis
 # once Pyxis is loaded, ms,mqt, im, lsm, std,stefcal become available
 import ms # ms module
-import imager # LWIMAGER wrap
+import im # imager module 
 import mqt # meqtree-pipeliner wrap
 import stefcal # self calibration module 
 from Pyxis.ModSupport import * # I will make a note whenever I use something from here
@@ -45,11 +45,11 @@ define("CALSEC","stefcal","Calibration section in TDL profile")
 
 Finally, lets set up the the imaging parameters
 ```
-imager.npix = 1024
-imager.cellsize = '30arcsec'
-imager.stokes = 'I'
-imager.niter = 1000
-imager.weight = 'uniform' 
+im.npix = 1024
+im.cellsize = '30arcsec'
+im.stokes = 'I'
+im.niter = 1000
+im.weight = 'uniform' 
 ```
 
 Now, we are ready to define functions that will simulate, calibrate and image data. I will only discuss the function that simulates visibilities into a measurement set, given a sky model. The rest of the pipeline can be found [here](https://gist.github.com/SpheMakh/90ae62873fde116ca3b7).
