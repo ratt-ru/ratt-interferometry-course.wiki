@@ -9,7 +9,7 @@ The general measurement equation of a radio interferometer can be written as:
 
  V<sub>pq</sub> = **G**<sub>p</sub> (Σ<sub>s</sub> **E**<sub>sp</sub> X<sub>spq</sub> **E**<sub>sq</sub><sup>H</sup>) **G**<sub>q</sub><sup>H</sup>   
 
-where **G** represents all direction independent effects, **E** represents all the direction dependent effects and *X* is the sky coherency. This is the equation we will be solving when we are calibrating.
+where **G** represents all direction independent effects, **E** represents all the direction dependent effects and *X* is the sky coherency.
 
 ### Complex receiver gains
 This section demonstrates the calibration principle in a very simple way. We will simulate an observation of a central point source, 
