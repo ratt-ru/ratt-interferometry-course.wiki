@@ -45,6 +45,8 @@ define("CALSEC","stefcal","Calibration section in TDL profile")
 
 Finally, lets set up the the imaging parameters
 ```
+import im.lwimager # we will use LWIMAGER for imaging. 
+# the casa imager (clean task) and wsclean are also available via im.{casa,wsclean}
 im.npix = 1024
 im.cellsize = '30arcsec'
 im.stokes = 'I'
