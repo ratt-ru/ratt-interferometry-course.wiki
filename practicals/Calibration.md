@@ -5,7 +5,7 @@ which include receiver gains and phase errors induced by the troposphere.
 Then, we have direction dependent effects (DDEs). These effects vary across the sky; 
 the primary beam gain is an example of such an effect. Calibration is covered in this [lecture](https://github.com/ratt-ru/ratt-interferometry-course/tree/master/lectures/calibration)
 
-### Radio interferometry measurement eqaution
+### Radio interferometry measurement equation
 For a sky containing sources *s*={*s<sub>1</sub>, s<sub>2</sub>, ...*}, the visibilities observed by baseline *pq* are given by:  
 
  V<sub>pq</sub> = **G**<sub>p</sub> (Σ<sub>s</sub> **E**<sub>sp</sub> X<sub>spq</sub> **E**<sub>sq</sub><sup>H</sup>) **G**<sub>q</sub><sup>H</sup>   
