@@ -1,4 +1,8 @@
-## Interferometry Scripting (Pyxis)
+## Basic Scripting (Pyxis 101)
+
+
+
+## Interferometry Scripting (Pyxis 102)
 In this section we will write a pipeline that performs the steps described in the last section of [Calibration 101](Calibration). This section also serves as an introduction to Pyxis.  
 
 Pyxis is a set of Python-based scripting services that is meant to simplify the process of making data reduction and simulation scripts, using MeqTrees and other diverse bits of software. Pyxis scripts are essentially Python scripts, with extra convenience features provided by the Pyxis framework\footnote{Pyxis borrows interface ideas from, among others, the Perl language, casapy, pybdsm, etc.}. Pyxis scripts can be run from the command line, or interactively via ipython. Skeem through the ["documentation"](https://github.com/ska-sa/pyxis/blob/master/Pyxis/doc/pyxis-intro.tex) before you continue. 
